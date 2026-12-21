@@ -75,17 +75,17 @@ def main():
     for rel, freq, prio in HUB_PAGES:
         urls.append((f"{SITE}/{rel}", git_lastmod(rel), freq, prio))
         seen.add(rel)
-    for rel in keep:
-        urls.append((f"{SITE}/{rel}", git_lastmod(rel), "monthly", "0.8"))
-        seen.add(rel)
 
-    extra_tools = 0
+    extra_tools = []
     for tool_index in sorted((BASE / "tools").glob("*/index.html")):
         rel = f"tools/{tool_index.parent.name}/"
-        if rel not in seen and is_indexable_html(tool_index):
+        if rel not in seen and rel not in keep and is_indexable_html(tool_index):
+            extra_tools.append(rel)
+
+    for rel in sorted(set(keep) | set(extra_tools)):
+        if rel not in seen:
             urls.append((f"{SITE}/{rel}", git_lastmod(rel), "monthly", "0.8"))
             seen.add(rel)
-            extra_tools += 1
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.1">'
@@ -112,7 +112,7 @@ def main():
         print("robots.txt: Sitemap reference already present")
 
     print(f"sitemap.xml: {len(urls)} URLs "
-          f"({len(TOP_LEVEL)} top-level + {len(HUB_PAGES)} hubs + {len(keep)} keep + {extra_tools} extra tools)")
+          f"({len(TOP_LEVEL)} top-level + {len(HUB_PAGES)} hubs + {len(keep)} keep + {len(extra_tools)} extra tools)")
 
 
 if __name__ == "__main__":
