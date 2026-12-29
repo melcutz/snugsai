@@ -44,7 +44,8 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#EA580C">
   <script>
-    tailwind.config = {
+    window.tailwind = window.tailwind || {};
+        tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
