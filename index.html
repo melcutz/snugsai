@@ -74,6 +74,7 @@
     }
     </script>
     <script>
+        window.tailwind = window.tailwind || {};
         tailwind.config = {
             theme: {
                 extend: {
@@ -409,14 +410,6 @@
             </div>
         </header>
 
-        <!-- Product Hunt launch banner (added Nov 25, 2026, launch day) -->
-        <div style="max-width:56rem;margin:0 auto 2rem auto;padding:1rem 1.25rem;background:#fff7ed;border:1.5px solid #ea580c;border-radius:1rem;text-align:center;box-shadow:0 4px 14px rgba(234,88,12,0.12);">
-            <span style="display:inline-block;background:#ea580c;color:#ffffff;font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:9999px;margin-bottom:0.5rem;">Live today</span>
-            <p style="margin:0.25rem 0 0.5rem 0;font-size:1.05rem;font-weight:600;color:#7c2d12;">Snugs.AI just launched on Product Hunt</p>
-            <p style="margin:0 auto 0.75rem auto;max-width:38rem;font-size:0.92rem;color:#9a3412;">Come see the launch, try the free tools, and tell us what the advisor got wrong about your baby. Blunt feedback is the whole point.</p>
-            <a href="https://www.producthunt.com/posts/snugs-ai" target="_blank" rel="noopener" style="display:inline-block;background:#ea580c;color:#ffffff;font-weight:700;font-size:0.95rem;padding:0.6rem 1.4rem;border-radius:9999px;text-decoration:none;">See the launch on Product Hunt</a>
-        </div>
-
         <!-- Hero Section -->
         <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center mb-16 md:mb-32">
 
@@ -430,10 +423,10 @@
                 </div>
 
                 <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-display font-bold text-gray-800 mb-6 leading-[1.1] animate-fadeInUp delay-200">
-                    Your Baby Won't Sleep.<br/>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-orange-500 to-orange-600">It's 3AM.</span><br/>
-                    You Need Answers Now.
+                    Ask Anything.<br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-orange-500 to-orange-600">Answers That Know Your Baby.</span>
                 </h2>
+                <p class="text-xl md:text-2xl font-display text-orange-700 mb-4 animate-fadeInUp delay-200">Sleep, feeding, milestones, the 3AM questions. One advisor that remembers it all.</p>
 
                 <!-- Mobile Hero CTA (visible on mobile, hidden on desktop to avoid duplicate) -->
                 <div class="block lg:hidden my-6 animate-fadeInUp delay-300">
@@ -1307,5 +1300,11 @@
             });
         })();
     </script>
+    <!-- Sticky mobile trial CTA (added Dec 28, 2026, from Clarity data: 60% mobile, short sessions) -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 lg:hidden" style="padding:0.6rem 0.9rem calc(0.6rem + env(safe-area-inset-bottom));background:rgba(255,255,255,0.94);backdrop-filter:blur(8px);border-top:1px solid #ffedd5;box-shadow:0 -4px 18px rgba(0,0,0,0.08);">
+        <a href="https://app.snugs.ai/?utm_source=marketing_site&utm_medium=cta&utm_campaign=home-sticky" data-cta="home-sticky" class="block w-full text-center px-6 py-3.5 bg-gradient-to-r from-orange-500 to-orange-600 text-white font-bold rounded-full shadow-lg">Start your 14-day free trial</a>
+        <p class="text-[11px] text-gray-500 text-center mt-1">No credit card required</p>
+    </div>
+    <div class="h-20 lg:hidden"></div>
 </body>
 </html>
