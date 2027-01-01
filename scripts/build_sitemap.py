@@ -4,14 +4,17 @@
 Includes:
   - top-level pages: /, /resources/, /contact.html, /privacy.html,
     /terms.html, /tools/sleep-milestone-calculator/
+  - topic hub pages under /resources/{pregnancy,newborn,baby,toddler,dads}/
   - every `keep` article from seo/classification.csv
-Excludes: noindex, merge and remove pages.
+  - every indexable tools/*/index.html page on disk
+Excludes: noindex, merge and remove pages, and redirect stubs.
 lastmod comes from `git log` (last commit touching the file); files never
 committed fall back to today's date.
 Ensures robots.txt references https://snugs.ai/sitemap.xml.
 """
 
 import csv
+import re
 import subprocess
 from datetime import date
 from pathlib import Path
@@ -51,17 +54,38 @@ def git_lastmod(relpath: str) -> str:
     return date.today().isoformat()
 
 
+def is_indexable_html(path: Path) -> bool:
+    html = path.read_text(encoding="utf-8", errors="ignore")
+    if re.search(r'<meta[^>]*name="robots"[^>]*noindex', html, re.I):
+        return False
+    if 'http-equiv="refresh"' in html:
+        return False
+    return True
+
+
 def main():
     rows = list(csv.DictReader(open(BASE / "seo" / "classification.csv")))
     keep = sorted(r["path"] for r in rows if r["decision"] == "keep")
 
     urls = []
+    seen = set()
     for rel, freq, prio in TOP_LEVEL:
         urls.append((f"{SITE}/{rel}", git_lastmod(rel or "."), freq, prio))
+        seen.add(rel)
     for rel, freq, prio in HUB_PAGES:
         urls.append((f"{SITE}/{rel}", git_lastmod(rel), freq, prio))
-    for rel in keep:
-        urls.append((f"{SITE}/{rel}", git_lastmod(rel), "monthly", "0.8"))
+        seen.add(rel)
+
+    extra_tools = []
+    for tool_index in sorted((BASE / "tools").glob("*/index.html")):
+        rel = f"tools/{tool_index.parent.name}/"
+        if rel not in seen and rel not in keep and is_indexable_html(tool_index):
+            extra_tools.append(rel)
+
+    for rel in sorted(set(keep) | set(extra_tools)):
+        if rel not in seen:
+            urls.append((f"{SITE}/{rel}", git_lastmod(rel), "monthly", "0.8"))
+            seen.add(rel)
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.1">'
@@ -88,7 +112,7 @@ def main():
         print("robots.txt: Sitemap reference already present")
 
     print(f"sitemap.xml: {len(urls)} URLs "
-          f"({len(TOP_LEVEL)} top-level + {len(HUB_PAGES)} hubs + {len(keep)} keep articles)")
+          f"({len(TOP_LEVEL)} top-level + {len(HUB_PAGES)} hubs + {len(keep)} keep + {len(extra_tools)} extra tools)")
 
 
 if __name__ == "__main__":

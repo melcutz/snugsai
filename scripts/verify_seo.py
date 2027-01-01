@@ -42,6 +42,53 @@ def check_parses(path: Path):
         errors.append(f"PARSE FAIL {path}: {e}")
 
 
+def is_indexable_file(path: Path) -> bool:
+    html = path.read_text(encoding="utf-8", errors="ignore")
+    if re.search(r'<meta[^>]*name="robots"[^>]*noindex', html, re.I):
+        return False
+    if 'http-equiv="refresh"' in html:
+        return False
+    return True
+
+
+def rel_to_url(rel: str) -> str:
+    if rel in ("", "index.html"):
+        return f"{SITE}/"
+    if rel.endswith("/index.html"):
+        return f"{SITE}/{rel[:-len('index.html')]}"
+    return f"{SITE}/{rel}"
+
+
+def collect_expected_indexable(rows: list[dict]) -> dict[str, Path]:
+    """Derive {canonical_url: file_path} for every indexable page on disk."""
+    expected: dict[str, Path] = {}
+
+    def add_rel(rel: str):
+        fp = BASE / rel
+        if fp.is_dir():
+            fp = fp / "index.html"
+        if fp.exists() and is_indexable_file(fp):
+            expected[rel_to_url(rel)] = fp
+
+    # Keep rows from classification.csv
+    for r in rows:
+        if r["decision"] == "keep":
+            add_rel(r["path"])
+
+    # Indexable non-article pages on disk: top-level, topic hubs, and section pages
+    for rel in ("index.html", "contact.html", "privacy.html", "terms.html", "resources/index.html"):
+        add_rel(rel)
+    for hub_index in sorted((BASE / "resources").glob("*/index.html")):
+        add_rel(str(hub_index.relative_to(BASE)))
+    for section in ("tools", "free-baby-stuff", "schedules", "sleep-regressions"):
+        section_dir = BASE / section
+        if section_dir.exists():
+            for html_file in sorted(section_dir.rglob("*.html")):
+                add_rel(str(html_file.relative_to(BASE)))
+
+    return expected
+
+
 def main():
     rows = list(csv.DictReader(open(BASE / "seo" / "classification.csv")))
     by_path = {r["path"]: r for r in rows}
@@ -52,7 +99,7 @@ def main():
         list((BASE / "resources").glob("*.html"))
         + list((BASE / "resources").rglob("*.html"))
         + [BASE / f for f in ("index.html", "contact.html", "privacy.html", "terms.html")]
-        + list((BASE / "tools").glob("*.html"))
+        + list((BASE / "tools").rglob("*.html"))
     )
     for f in html_files:
         check_parses(f)
@@ -87,12 +134,13 @@ def main():
         if rel in ("", "/"):
             rel = "index.html"
         target = BASE / rel
-        if rel == "resources/":
-            if not (target / "index.html").exists():
-                errors.append("SITEMAP resources/ index missing")
-            continue
+        if target.is_dir():
+            target = target / "index.html"
         if not target.exists():
             errors.append(f"SITEMAP DANGLING {loc}")
+            continue
+        if not is_indexable_file(target):
+            errors.append(f"SITEMAP HAS NOINDEX/REDIRECT PAGE {loc}")
             continue
         dec = by_path.get(rel)
         if dec and dec["decision"] in ("noindex", "merge", "remove"):
@@ -164,18 +212,25 @@ def main():
             errors.append(f"CTA MARKUP MISSING {c}")
     print(f"5. core-30 JSON-LD valid, {n_links} contextual internal links OK")
 
-    # 6. Sitemap count equals indexable set (articles + top-level + tools + hubs)
+    # 6. Sitemap URL set equals derived indexable set from repo
     keep_articles = [r for r in rows if r["decision"] == "keep"]
     # Prune-pass-2 cap targets resource articles only; batch-1 section pages
     # (tools/, schedules/, sleep-regressions/) are structured, not articles.
     keep_resource_articles = [r for r in keep_articles if r["path"].startswith("resources/")]
-    expected_indexable = len(keep_articles) + 6 + 5  # 6 top-level + 5 hubs
-    actual_sitemap = len(locs)
-    if actual_sitemap != expected_indexable:
-        errors.append(f"SITEMAP COUNT MISMATCH: expected {expected_indexable} (keep articles {len(keep_articles)} + 6 top-level + 5 hubs), got {actual_sitemap}")
+    expected_indexable = collect_expected_indexable(rows)
+    expected_urls = set(expected_indexable.keys())
+    actual_urls = set(locs)
+    if len(actual_urls) != len(locs):
+        errors.append(f"SITEMAP CONTAINS DUPLICATE URLS: {len(locs)} total vs {len(actual_urls)} unique")
+    missing_from_sitemap = sorted(expected_urls - actual_urls)
+    extra_in_sitemap = sorted(actual_urls - expected_urls)
+    for u in missing_from_sitemap:
+        errors.append(f"SITEMAP MISSING INDEXABLE PAGE: {u}")
+    for u in extra_in_sitemap:
+        errors.append(f"SITEMAP HAS UNEXPECTED PAGE: {u}")
     if len(keep_resource_articles) > 150:
         errors.append(f"TOO MANY KEEP ARTICLES: {len(keep_resource_articles)} > 150 target")
-    print(f"6. sitemap count ({actual_sitemap}) matches indexable set ({expected_indexable}) OK; keep resource articles: {len(keep_resource_articles)} <= 150")
+    print(f"6. sitemap URL set ({len(actual_urls)}) matches derived indexable set ({len(expected_urls)}) OK; keep resource articles: {len(keep_resource_articles)} <= 150")
 
     # 7. No noindexed URL in resources index pages
     # Check resources/index.html
@@ -195,35 +250,18 @@ def main():
                     errors.append(f"NOINDEX PAGE LINKED IN resources/{hub}/index.html: {n}")
     print(f"7. no noindexed URLs in resources index or topic hubs OK")
 
-    # 9. Every indexable page has self-referencing canonical
-    indexable_paths = [r["path"] for r in rows if r["decision"] == "keep"]
-    indexable_paths += ["index.html", "resources/index.html", "contact.html", "privacy.html", "terms.html", "tools/sleep-milestone-calculator/index.html"]
-    for hub in ["pregnancy", "newborn", "baby", "toddler", "dads"]:
-        indexable_paths.append(f"resources/{hub}/index.html")
-    
-    for path in indexable_paths:
-        full_path = BASE / path
-        if full_path.is_dir():
-            full_path = full_path / "index.html"
-        if not full_path.exists():
-            errors.append(f"INDEXABLE PAGE MISSING: {path}")
-            continue
+    # 9. Every indexable page (including all indexable tool pages) has self-referencing canonical
+    for expected_url, full_path in sorted(expected_indexable.items()):
+        rel_path = str(full_path.relative_to(BASE))
         html = full_path.read_text(encoding="utf-8")
         canonical_match = re.search(r'<link rel="canonical"\s+href="([^"]+)"', html)
         if not canonical_match:
-            errors.append(f"MISSING CANONICAL: {path}")
+            errors.append(f"MISSING CANONICAL: {rel_path}")
         else:
             canonical = canonical_match.group(1)
-            # Verify it matches expected format
-            if path == "index.html":
-                expected = f"{SITE}/"
-            elif path.endswith("/index.html"):
-                expected = f"{SITE}/{path.replace('/index.html', '/')}"
-            else:
-                expected = f"{SITE}/{path}"
-            if canonical != expected:
-                errors.append(f"CANONICAL MISMATCH {path}: got {canonical}, expected {expected}")
-    print(f"9. {len(indexable_paths)} indexable pages have self-referencing canonical OK")
+            if canonical != expected_url:
+                errors.append(f"CANONICAL MISMATCH {rel_path}: got {canonical}, expected {expected_url}")
+    print(f"9. {len(expected_indexable)} indexable pages have self-referencing canonical OK")
 
     # 10. No off-audience indexable titles
     # User-exempted paths (owner decision overrides the keyword rule):

@@ -1,6 +1,6 @@
 # Product Inventory
 
-Generated: 2026-10-20
+Generated: 2026-12-20
 
 | Path | Purpose | Indexable |
 |------|---------|-----------|
@@ -9,6 +9,7 @@ Generated: 2026-10-20
 | free-baby-stuff/roundup-1/index.html | Free Baby Stuff Weekly Roundup #1 | Yes |
 | index.html | Homepage | Yes |
 | privacy.html | Privacy policy | Yes |
+| resources/4-month-sleep-regression-survival-guide.html | 4-Month Sleep Regression: A Survival Guide | Yes |
 | resources/a-dad-s-guide-to-preparing-for-parenthood.html | A Dad's Guide to Preparing for Parenthood | No |
 | resources/a-single-dad-s-guide-to-teaching-his-daughter-to-shave.html | A Single Dad's Guide to Teaching His Daughter to Shave | No |
 | resources/ag1-vs-gruns-gummies-a-parent-s-guide-to-daily-nutrition.html | AG1 vs. Gruns Gummies: A Parent's Guide to Daily Nutrition | No |
@@ -114,6 +115,7 @@ Generated: 2026-10-20
 | resources/how-to-get-your-3-year-old-to-stay-in-their-room-at-night.html | How to Get Your 3-Year-Old to Stay in Their Room at Night | Yes |
 | resources/how-to-give-your-amazon-delivery-driver-a-5-bonus-this-holiday-season.html | How to Give Your Amazon Delivery Driver a $5 Bonus This Holiday Season | No |
 | resources/how-your-toddler-can-ruin-your-spotify-wrapped-and-what-it-says-about-parenting.html | How Your Toddler Can 'Ruin' Your Spotify Wrapped (And What It Says About Parenting) | No |
+| resources/huckleberry-alternative.html | Huckleberry Alternative: Help That Opens Every Time | Yes |
 | resources/hunger-vs-tired-cues.html | Hunger vs. Tired Cues | Yes |
 | resources/index.html | Resources hub (topic index) | Yes |
 | resources/investing-in-melissa-doug-a-look-at-the-popular-toy-brand.html | Investing in Melissa & Doug: A Look at the Popular Toy Brand | No |
@@ -145,6 +147,7 @@ Generated: 2026-10-20
 | resources/missing-your-pregnancy-navigating-the-postpartum-shift-after-a-long-journey.html | Missing Your Pregnancy: Navigating the Postpartum Shift After a Long Journey | No |
 | resources/moving-back-home-a-single-parent-s-guide-to-co-habitating-with-family.html | Moving Back Home: A Single Parent's Guide to Co-Habitating with Family | No |
 | resources/moving-back-home-a-single-parent-s-guide-to-financial-recovery.html | Moving Back Home: A Single Parent's Guide to Financial Recovery | No |
+| resources/nara-baby-alternative.html | Nara Baby Alternative: Keep Your Baby's History Yours | Yes |
 | resources/navigating-2-2-3-custody-schedules-with-toddlers-a-parent-s-guide.html | Navigating 2-2-3 Custody Schedules with Toddlers: A Parent's Guide | Yes |
 | resources/navigating-2-2-3-custody-schedules-with-toddlers-is-it-too-much-for-your-almost-2-year-old.html | Navigating 2-2-3 Custody Schedules with Toddlers: Is It Too Much for Your Almost 2-Year-Old? | No |
 | resources/navigating-a-career-change-as-a-single-parent-science-masters-to-teaching-vs-nursing.html | Navigating a Career Change as a Single Parent: Science Masters to Teaching vs. Nursing | No |
@@ -367,7 +370,10 @@ Generated: 2026-10-20
 | resources/simple-weeknight-family-meals-for-busy-parents.html | Simple Weeknight Family Meals for Busy Parents | No |
 | resources/sleep-regression-and-milestones-is-there-a-link-for-your-3-month-old.html | Sleep Regression and Milestones: Is There a Link for Your 3-Month-Old? | No |
 | resources/smart-shopping-for-growing-kids-a-parent-s-guide-to-budget-friendly-wardrobes.html | Smart Shopping for Growing Kids: A Parent's Guide to Budget-Friendly Wardrobes | Yes |
+| resources/smart-sleep-coach-closing-what-to-use-next.html | Smart Sleep Coach Is Closing Nov 30: What To Save and What To Use Next | Yes |
 | resources/smart-strategies-for-buying-clothes-for-growing-kids-on-a-budget.html | Smart Strategies for Buying Clothes for Growing Kids on a Budget | No |
+| resources/snoo-vs-cradlewise-smart-bassinet-comparison.html | Snoo vs Cradlewise: Smart Bassinet Compared | Yes |
+| resources/snugs-pricing-promise.html | Our Pricing Promise: Your Baby's History Is Yours | Yes |
 | resources/soothing-a-fussy-baby-tips-for-diaper-changes-and-feeding-with-reflux.html | Soothing a Fussy Baby: Tips for Diaper Changes and Feeding with Reflux | Yes |
 | resources/sudden-sleep-disruptions-in-6-month-olds-exploring-potential-causes-beyond-sleep-regression.html | Sudden Sleep Disruptions in 6-Month-Olds: Exploring Potential Causes Beyond Sleep Regression | No |
 | resources/supporting-your-child-navigating-unconscious-bias-and-future-conversations-about-identity.html | Supporting Your Child: Navigating Unconscious Bias and Future Conversations About Identity | No |
@@ -438,7 +444,7 @@ Generated: 2026-10-20
 | resources/toddler-tantrums-during-illness-understanding-and-managing-difficult-behavior.html | Toddler Tantrums During Illness: Understanding and Managing Difficult Behavior | No |
 | resources/toddler-tv-sensitivity-understanding-and-managing-tantrums.html | Toddler TV Sensitivity: Understanding and Managing Tantrums | No |
 | resources/toddler/index.html | Toddler (1-3yr) guides hub | Yes |
-| resources/toniebox-vs-yoto-player-which-audio-player-is-right-for-your-toddler.html | Toniebox vs. Yoto Player: Which Audio Player is Right for Your Toddler? | No |
+| resources/toniebox-vs-yoto-player-which-audio-player-is-right-for-your-toddler.html | Outgrown the Toniebox? Yoto Player vs Toniebox | Yes |
 | resources/toniebox-vs-yoto-player-which-is-the-best-audio-companion-for-toddlers.html | Toniebox vs. Yoto Player: Which is the Best Audio Companion for Toddlers? | No |
 | resources/transitioning-your-toddler-to-a-bed-advice-for-a-smooth-move.html | Transitioning Your Toddler to a Bed: Advice for a Smooth Move | Yes |
 | resources/understanding-and-addressing-sleep-regressions-in-7-month-old-babies.html | Understanding and Addressing Sleep Regressions in 7-Month-Old Babies | No |
@@ -484,9 +490,49 @@ Generated: 2026-10-20
 | resources/why-is-my-preschooler-stealing-understanding-and-addressing-kleptomania-in-young-children.html | Why is My Preschooler Stealing? Understanding and Addressing Kleptomania in Young Children | No |
 | resources/why-your-favorite-children-s-artists-might-be-missing-from-spotify-wrapped-and-how-to-still-celebrate-your-listening-habits.html | Why Your Favorite Children's Artists Might Be Missing from Spotify Wrapped (and How to Still Celebrate Your Listening Habits) | No |
 | resources/why-your-shy-5-year-old-can-t-ask-for-what-they-want-and-how-to-help.html | Why Your Shy 5-Year-Old Can't Ask for What They Want (and How to Help) | No |
+| schedules/13-month-old-schedule/index.html | 13-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/14-month-old-schedule/index.html | 14-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/15-month-old-schedule/index.html | 15-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/16-month-old-schedule/index.html | 16-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/17-month-old-schedule/index.html | 17-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/18-month-old-schedule/index.html | 18-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/19-month-old-schedule/index.html | 19-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/20-month-old-schedule/index.html | 20-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/21-month-old-schedule/index.html | 21-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/22-month-old-schedule/index.html | 22-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/23-month-old-schedule/index.html | 23-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/24-month-old-schedule/index.html | 24-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/25-month-old-schedule/index.html | 25-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/26-month-old-schedule/index.html | 26-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/27-month-old-schedule/index.html | 27-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/28-month-old-schedule/index.html | 28-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/29-month-old-schedule/index.html | 29-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/30-month-old-schedule/index.html | 30-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/31-month-old-schedule/index.html | 31-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/32-month-old-schedule/index.html | 32-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/33-month-old-schedule/index.html | 33-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/34-month-old-schedule/index.html | 34-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/35-month-old-schedule/index.html | 35-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/36-month-old-schedule/index.html | 36-Month-Old Sleep Schedule: Naps, Wake Windows, Bedtime | Yes |
+| schedules/index.html | Baby & Toddler Sleep Schedules by Month (13–36 Months) | Yes |
+| sleep-regressions/12-month-sleep-regression/index.html | 12-Month Sleep Regression: Signs, Causes, Fixes | Yes |
+| sleep-regressions/18-month-sleep-regression/index.html | 18-Month Sleep Regression: Why It Happens and Help | Yes |
+| sleep-regressions/2-year-sleep-regression/index.html | 2-Year Sleep Regression: Signs, Nap Refusal, Help | Yes |
+| sleep-regressions/4-month-sleep-regression/index.html | 4-Month Sleep Regression: Signs, Duration and Fixes | Yes |
+| sleep-regressions/8-month-sleep-regression/index.html | 8-Month Sleep Regression: Signs and What to Do | Yes |
+| sleep-regressions/index.html | Baby & Toddler Sleep Regressions by Age (4-24 Months) | Yes |
 | terms.html | Terms of service | Yes |
+| tools/feeding-amount-calculator/index.html | How Much Formula Should My Baby Eat? Feeding Amount Calculator | Yes |
+| tools/growth-percentile-calculator/index.html | Baby Growth Percentile Calculator: Weight, Length & Head Size (WHO) | Yes |
+| tools/index.html | Free Baby Sleep Tools | Yes |
+| tools/nap-transition-checker/index.html | Nap Transition Checker: Is Your Child Ready? | Yes |
+| tools/sleep-milestone-calculator.html | Redirecting to Sleep & Milestone Calculator | No |
 | tools/sleep-milestone-calculator/index.html | Sleep milestone calculator tool | Yes |
+| tools/sleep-regression-checker/index.html | Is It a Sleep Regression? Checker by Age (4, 6, 8, 12, 18, 24 Months) | Yes |
+| tools/sleep-schedule-builder/index.html | Baby Sleep Schedule Builder by Age (Free) | Yes |
+| tools/wake-window-calculator.html | Redirecting to Wake Window Calculator | No |
+| tools/wake-window-calculator/index.html | Wake Window Calculator by Age: Naps & Bedtime | Yes |
 
-**Total pages:** 482  
-**Indexable pages:** 128  
-**Noindex/merge/remove pages:** 354  
+**Total pages:** 528  
+**Indexable pages:** 173  
+**Not indexable pages:** 355 (306 noindex, 49 redirect stubs)  
